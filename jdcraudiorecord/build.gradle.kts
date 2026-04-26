@@ -6,7 +6,7 @@ plugins {
 
 android {
     namespace = "com.jdcr.jdcraudiorecord"
-    compileSdk = 36
+    compileSdk = 33
 
     defaultConfig {
         minSdk = 24
