@@ -6,7 +6,7 @@ plugins {
 
 android {
     namespace = "com.jdcr.jdcraudiorecord"
-    compileSdk = 33
+    compileSdk = 35
 
     defaultConfig {
         applicationId = "com.jdcr.jdcraudiorecord"
