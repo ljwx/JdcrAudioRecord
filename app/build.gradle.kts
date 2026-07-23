@@ -5,7 +5,7 @@ plugins {
 }
 
 android {
-    namespace = "com.jdcr.jdcraudiorecord"
+    namespace = "com.jdcr.jdcraudiorecord.demo"
     compileSdk = 35
 
     defaultConfig {
@@ -57,6 +57,6 @@ dependencies {
     debugImplementation(libs.androidx.ui.tooling)
     debugImplementation(libs.androidx.ui.test.manifest)
 
-    implementation(project(":jdcraudiorecord"))
+    api(project(":jdcraudiorecord"))
 
 }

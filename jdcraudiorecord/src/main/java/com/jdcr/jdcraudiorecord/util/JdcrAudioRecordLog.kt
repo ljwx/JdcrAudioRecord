@@ -4,6 +4,6 @@ import com.jdcr.jdcrlog.JdcrLogBase
 
 object JdcrAudioRecordLog : JdcrLogBase() {
     init {
-        setDefaultTag("record")
+        setDefaultTag("jdcr_record")
     }
 }

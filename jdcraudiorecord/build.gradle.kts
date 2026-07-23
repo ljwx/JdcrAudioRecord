@@ -11,7 +11,7 @@ android {
     defaultConfig {
         minSdk = 24
 
-        testInstrumentationRunner = "android.support.test.runner.AndroidJUnitRunner"
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         consumerProguardFiles("consumer-rules.pro")
     }
 
@@ -34,15 +34,14 @@ android {
 }
 
 dependencies {
+    api(libs.androidx.annotation)
+    api(libs.kotlinx.coroutines.core)
+    implementation(jdcr.jdcr.dev.base)
+    api(jdcr.jdcr.log)
 
-    val kotVersion = "1.6.0"
-    api("androidx.core:core-ktx:$kotVersion")
-    // 2. 引入协程 (建议使用 1.6.4)
-    val coroutinesVersion = "1.6.4"
-    api("org.jetbrains.kotlinx:kotlinx-coroutines-core:$coroutinesVersion")
-    api("org.jetbrains.kotlinx:kotlinx-coroutines-android:$coroutinesVersion")
-
-    api("com.github.ljwx:jdcrlog:1.2.3")
+    testImplementation(libs.junit)
+    androidTestImplementation(libs.androidx.junit)
+    androidTestImplementation(libs.androidx.espresso.core)
 }
 
 afterEvaluate {
