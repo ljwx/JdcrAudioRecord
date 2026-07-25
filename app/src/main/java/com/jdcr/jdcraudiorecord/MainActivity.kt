@@ -28,7 +28,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.lifecycleScope
 import com.jdcr.jdcraudiorecord.config.JdcrAudioRecordConfig
-import com.jdcr.jdcraudiorecord.sink.JdcrAacM4aFileSink
+import com.jdcr.jdcraudiorecord.sink.file.JdcrAacM4aFileSink
 import com.jdcr.jdcraudiorecord.sink.JdcrVolumeSink
 import com.jdcr.jdcraudiorecord.state.JdcrRecordStartResult
 import com.jdcr.jdcraudiorecord.state.JdcrRecordingState

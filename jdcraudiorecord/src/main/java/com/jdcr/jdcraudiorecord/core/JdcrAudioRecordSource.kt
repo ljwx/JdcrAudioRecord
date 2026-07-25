@@ -22,6 +22,8 @@ internal class JdcrAudioRecordSource(
     private var audioRecord: AudioRecord? = null
     private var nextSequence = 0L
     private var nextFramePosition = 0L
+    private val framesPerPacket = config.framesPerPacket
+    private val shortsPerPacket = config.shortsPerPacket
 
     val packetsRead: Long
         get() = nextSequence
@@ -55,18 +57,17 @@ internal class JdcrAudioRecordSource(
         JdcrAudioRecordLog.i(
             "录音参数通过：format=${config.format}，" +
                     "frameDurationMs=${config.frameDurationMs}，" +
-                    "bufferSizeBytes=$bufferSizeBytes，" +
-                    "audioSources=${candidates.map(::audioSourceName)}",
+                    "bufferSizeBytes=$bufferSizeBytes",
         )
 
         var lastFailure: JdcrAudioRecordException? = null
-        for ((index, audioSource) in candidates.withIndex()) {
+        for (audioSource in candidates) {
             if (stopRequested.get()) {
                 JdcrAudioRecordLog.i("准备创建AudioRecord,发现停止录音请求,终止流程")
                 return null
             }
 
-            JdcrAudioRecordLog.i("本次使用音频源:${audioSourceName(audioSource)}（${index + 1}/${candidates.size}）")
+            JdcrAudioRecordLog.i("本次使用音频源:${audioSourceName(audioSource)}")
 
             try {
                 val record = openSource(
@@ -99,7 +100,7 @@ internal class JdcrAudioRecordSource(
         val record = synchronized(recordLock) {
             audioRecord ?: throw JdcrAudioRecordException.ReadFailed("AudioRecord未初始化")
         }
-        val samples = ShortArray(config.shortsPerPacket)
+        val samples = ShortArray(shortsPerPacket)
         var offset = 0
 
         while (offset < samples.size) {
@@ -149,7 +150,7 @@ internal class JdcrAudioRecordSource(
                     config.format.sampleRate,
         ).also {
             nextSequence += 1L
-            nextFramePosition += config.framesPerPacket
+            nextFramePosition += framesPerPacket
         }
     }
 
@@ -169,6 +170,7 @@ internal class JdcrAudioRecordSource(
             runCatching { record.release() }.onFailure {
                 JdcrAudioRecordLog.w("释放 AudioRecord 失败", it)
             }
+            JdcrAudioRecordLog.i("录音资源已释放")
         }
     }
 
@@ -220,7 +222,7 @@ internal class JdcrAudioRecordSource(
             record.releaseAfterFailedStart()
             throw JdcrAudioRecordException.StartFailed(message, audioSource)
         }
-        JdcrAudioRecordLog.i("系统AudioRecord启动录音成功")
+        JdcrAudioRecordLog.i("AudioRecord录音已启动：source=${audioSourceName(audioSource)}")
         return record
     }
 
@@ -263,7 +265,7 @@ internal class JdcrAudioRecordSource(
                 stop()
             }
         }.onFailure {
-            JdcrAudioRecordLog.w("停止系统AudioRecord失败", it)
+            JdcrAudioRecordLog.w("系统AudioRecord.stop失败", it)
         }
     }
 

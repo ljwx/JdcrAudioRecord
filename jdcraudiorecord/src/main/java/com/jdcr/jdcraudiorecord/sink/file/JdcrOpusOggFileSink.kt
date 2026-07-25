@@ -1,8 +1,10 @@
-package com.jdcr.jdcraudiorecord.sink
+package com.jdcr.jdcraudiorecord.sink.file
 
 import android.media.MediaMuxer
 import android.os.Build
 import androidx.annotation.RequiresApi
+import com.jdcr.jdcraudiorecord.sink.JdcrAudioSink
+import com.jdcr.jdcraudiorecord.sink.JdcrOpusCodecConfig
 import java.io.File
 
 /**
@@ -23,11 +25,11 @@ class JdcrOpusOggFileSink(
     bitRate = bitRate,
     codecName = "Opus",
     containerName = "Ogg",
-    mimeType = MIME_OPUS,
+    mimeType = JdcrOpusCodecConfig.MIME_TYPE,
     muxerOutputFormat = MediaMuxer.OutputFormat.MUXER_OUTPUT_OGG,
     minimumApi = Build.VERSION_CODES.Q,
-    supportedBitRateRange = SUPPORTED_BIT_RATE_RANGE,
-    supportedSampleRates = SUPPORTED_SAMPLE_RATES,
+    supportedBitRateRange = JdcrOpusCodecConfig.SUPPORTED_BIT_RATE_RANGE,
+    supportedSampleRates = JdcrOpusCodecConfig.SUPPORTED_SAMPLE_RATES,
 ) {
 
     constructor(
@@ -37,16 +39,6 @@ class JdcrOpusOggFileSink(
 
     companion object {
         /** 适合默认 16 kHz 单声道语音录制。 */
-        const val DEFAULT_BIT_RATE = 32_000
-
-        private const val MIME_OPUS = "audio/opus"
-        private val SUPPORTED_BIT_RATE_RANGE = 500..512_000
-        private val SUPPORTED_SAMPLE_RATES = setOf(
-            8_000,
-            12_000,
-            16_000,
-            24_000,
-            48_000,
-        )
+        const val DEFAULT_BIT_RATE = JdcrOpusCodecConfig.DEFAULT_BIT_RATE
     }
 }

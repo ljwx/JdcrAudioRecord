@@ -35,8 +35,6 @@ android {
 
 dependencies {
     api(libs.androidx.annotation)
-    api(libs.kotlinx.coroutines.core)
-    implementation(jdcr.jdcr.dev.base)
     api(jdcr.jdcr.log)
 
     testImplementation(libs.junit)

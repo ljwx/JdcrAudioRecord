@@ -1,8 +1,10 @@
-package com.jdcr.jdcraudiorecord.sink
+package com.jdcr.jdcraudiorecord.sink.file
 
 import android.media.MediaCodecInfo
 import android.media.MediaFormat
 import android.media.MediaMuxer
+import com.jdcr.jdcraudiorecord.sink.JdcrAudioSink
+import com.jdcr.jdcraudiorecord.sink.file.JdcrMediaCodecFileSink
 import java.io.File
 
 /**

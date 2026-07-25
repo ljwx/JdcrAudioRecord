@@ -8,10 +8,13 @@ import com.jdcr.jdcraudiorecord.sink.JdcrAudioSink
 import com.jdcr.jdcraudiorecord.state.JdcrRecordStartResult
 import com.jdcr.jdcraudiorecord.state.JdcrRecordingState
 import com.jdcr.jdcraudiorecord.util.JdcrAudioRecordLog
-import com.jdcr.jdcrbase.coroutine.JdcrSafeCoroutineScope
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CoroutineName
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancel
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -34,9 +37,11 @@ class JdcrAudioRecorder @JvmOverloads constructor(
 
     private val lock = Any()
     private val sinks = sinks.toList()
-    private val coroutine = JdcrSafeCoroutineScope(Dispatchers.IO, "JdcrAudioRecorder") { error ->
-        JdcrAudioRecordLog.e("录音协程发生未处理异常", error)
-    }
+    private val coroutine = CoroutineScope(
+        SupervisorJob() +
+            Dispatchers.IO +
+            CoroutineName("JdcrAudioRecorder"),
+    )
 
     private val mutableState = MutableStateFlow<JdcrRecordingState>(JdcrRecordingState.Idle)
 
@@ -137,10 +142,7 @@ class JdcrAudioRecorder @JvmOverloads constructor(
             }
             sessionToStop to currentJob
         }
-        if (session != null) {
-            JdcrAudioRecordLog.i("收到停止录音请求，执行结束录音会话并清理资源")
-            session.requestStop()
-        }
+        session?.requestStop()
         return job
     }
 
@@ -158,16 +160,14 @@ class JdcrAudioRecorder @JvmOverloads constructor(
             destroyed = true
             val job = recordingJob
             if (job?.isCompleted == false) {
-                JdcrAudioRecordLog.i("录音器有任务，正在结束录音会话并清理资源")
                 mutableState.value = JdcrRecordingState.Stopping
             } else {
-                JdcrAudioRecordLog.i("录音器当前没任务")
                 mutableState.value = JdcrRecordingState.Destroyed
             }
             activeSession
         }
         session?.requestStop()
-        coroutine.destroy()
+        coroutine.cancel()
     }
 
     /** 请求销毁并等待录音任务和相关资源完成收尾。 */
@@ -182,7 +182,7 @@ class JdcrAudioRecorder @JvmOverloads constructor(
             session.run { info ->
                 synchronized(lock) {
                     if (mutableState.value === JdcrRecordingState.Starting) {
-                        JdcrAudioRecordLog.i("录音内部流程完成,启动成功")
+                        JdcrAudioRecordLog.i("录音已启动")
                         mutableState.value = JdcrRecordingState.Recording(info)
                     }
                 }
@@ -211,10 +211,9 @@ class JdcrAudioRecorder @JvmOverloads constructor(
             } else {
                 mutableState.value = terminalState
                 if (terminalState === JdcrRecordingState.Stopped) {
-                    JdcrAudioRecordLog.i("录音正常停止，状态已更新为Stopped")
+                    JdcrAudioRecordLog.i("录音已停止")
                 }
             }
         }
     }
-
 }

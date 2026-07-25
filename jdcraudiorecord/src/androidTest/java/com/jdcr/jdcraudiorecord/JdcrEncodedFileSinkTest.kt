@@ -6,11 +6,13 @@ import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.filters.SdkSuppress
 import com.jdcr.jdcraudiorecord.config.JdcrPcmFormat
+import com.jdcr.jdcraudiorecord.sink.stream.JdcrOpusPacket
 import com.jdcr.jdcraudiorecord.data.JdcrPcmFrame
 import com.jdcr.jdcraudiorecord.data.JdcrRecordingInfo
-import com.jdcr.jdcraudiorecord.sink.JdcrAacM4aFileSink
+import com.jdcr.jdcraudiorecord.sink.file.JdcrAacM4aFileSink
 import com.jdcr.jdcraudiorecord.sink.JdcrAudioSink
-import com.jdcr.jdcraudiorecord.sink.JdcrOpusOggFileSink
+import com.jdcr.jdcraudiorecord.sink.file.JdcrOpusOggFileSink
+import com.jdcr.jdcraudiorecord.sink.stream.JdcrOpusStreamSink
 import java.io.File
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
@@ -55,6 +57,57 @@ class JdcrEncodedFileSinkTest {
             assertFalse(outputFile.exists())
         } finally {
             outputFile.delete()
+        }
+    }
+
+    @Test
+    @SdkSuppress(minSdkVersion = 29)
+    fun opusStreamSink_canBeReusedAndEmitsOrderedPackets() {
+        val format = JdcrPcmFormat.Speech16kMono
+        val packetRounds = mutableListOf<MutableList<JdcrOpusPacket>>()
+        val closeCauses = mutableListOf<Throwable?>()
+        var openCount = 0
+        val sink = JdcrOpusStreamSink(
+            onOpenCallback = { streamInfo ->
+                assertEquals(format.sampleRate, streamInfo.sampleRate)
+                assertEquals(format.channelCount, streamInfo.channelCount)
+                assertEquals(JdcrOpusStreamSink.DEFAULT_BIT_RATE, streamInfo.bitRate)
+                openCount += 1
+                packetRounds.add(mutableListOf())
+            },
+            onCloseCallback = { cause -> closeCauses += cause },
+            onPacketCallback = { packet -> packetRounds.last() += packet },
+        )
+
+        runBlocking {
+            repeat(2) {
+                sink.onOpen(recordingInfo(format))
+                try {
+                    repeat(PACKET_COUNT) { sequence ->
+                        sink.onPcm(sineFrame(format, sequence))
+                    }
+                } finally {
+                    sink.onClose(null)
+                }
+            }
+        }
+
+        assertEquals(2, openCount)
+        assertEquals(listOf<Throwable?>(null, null), closeCauses)
+        assertEquals(2, packetRounds.size)
+        packetRounds.forEach { packets ->
+            assertTrue(packets.size > 1)
+            packets.forEachIndexed { index, packet ->
+                assertEquals(index.toLong(), packet.sequence)
+                assertTrue(packet.data.isNotEmpty())
+                if (index > 0) {
+                    assertTrue(
+                        packet.presentationTimeUs >=
+                            packets[index - 1].presentationTimeUs,
+                    )
+                }
+            }
+            assertTrue(packets.last().presentationTimeUs > 0L)
         }
     }
 

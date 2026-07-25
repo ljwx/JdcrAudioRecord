@@ -19,3 +19,13 @@ interface JdcrAudioSink {
 
     suspend fun onClose(cause: Throwable?) = Unit
 }
+
+internal fun Throwable?.appendFailure(error: Throwable): Throwable {
+    if (this == null) {
+        return error
+    }
+    if (this !== error) {
+        addSuppressed(error)
+    }
+    return this
+}

@@ -29,7 +29,7 @@ internal class JdcrRecordingSession(
 
     suspend fun run(onStarted: (JdcrRecordingInfo) -> Unit) {
         var terminalCause: Throwable? = null
-        JdcrAudioRecordLog.i("开始录音流程")
+        JdcrAudioRecordLog.i("开始内部录音流程")
 
         try {
             withContext(Dispatchers.IO) {
@@ -53,10 +53,10 @@ internal class JdcrRecordingSession(
 
             JdcrAudioRecordLog.i(
                 when (terminalCause) {
-                    null -> "录音会话已结束，资源清理流程已结束"
-                    is CancellationException -> "录音会话已取消，资源清理流程已结束"
-                    else -> "录音会话异常结束，资源清理流程已结束"
-                },
+                    null -> "录音会话正常结束"
+                    is CancellationException -> "录音会话已取消"
+                    else -> "录音会话异常结束"
+                } + "：packets=${source.packetsRead}",
             )
         }
     }
@@ -70,53 +70,52 @@ internal class JdcrRecordingSession(
     }
 
     private suspend fun captureAndDispatch() {
-        JdcrAudioRecordLog.i("启动PCM数据采集")
-        try {
-            coroutineScope {
-                val queue = Channel<PendingFrame>(config.queueCapacity)
-                val captureJob = launch(Dispatchers.IO) {
-                    while (isActive) {
-                        val frame = source.readPacket() ?: break
-                        if (!isActive) {
+        coroutineScope {
+            val queue = Channel<PendingFrame>(config.queueCapacity)
+            val captureJob = launch(Dispatchers.IO) {
+                JdcrAudioRecordLog.i("启动PCM数据采集")
+                while (isActive) {
+                    val frame = source.readPacket() ?: break
+                    if (!isActive) {
+                        break
+                    }
+
+                    val outputToken = outputGate.token()
+                    if (!outputGate.accepts(outputToken)) {
+                        continue
+                    }
+                    val result = queue.trySend(PendingFrame(frame, outputToken))
+                    if (result.isFailure) {
+                        if (!isActive || stopRequested.get()) {
                             break
                         }
-
-                        val outputToken = outputGate.tokenOrNull() ?: continue
-                        val result = queue.trySend(PendingFrame(frame, outputToken))
-                        if (result.isFailure) {
-                            if (!isActive || stopRequested.get()) {
-                                break
-                            }
-                            val message = "数据包采集队列已满,无法将数据包放入队列"
-                            JdcrAudioRecordLog.w(message)
-                            throw JdcrAudioRecordException.ConsumerTooSlow(
-                                message,
-                                config.queueCapacity
-                            )
-                        }
+                        val message = "数据包采集队列已满,无法将数据包放入队列"
+                        JdcrAudioRecordLog.w(message)
+                        throw JdcrAudioRecordException.ConsumerTooSlow(
+                            message,
+                            config.queueCapacity
+                        )
                     }
-                }
-                captureJob.invokeOnCompletion { cause ->
-                    queue.close(cause)
-                }
-
-                try {
-                    for (pending in queue) {
-                        if (outputGate.accepts(pending.outputToken)) {
-                            sinkDispatcher.emit(pending.frame)
-                        }
-                    }
-                } finally {
-                    JdcrAudioRecordLog.i("PCM投递循环已退出，开始停止采集任务并清理缓冲队列")
-                    source.requestStop()
-                    withContext(NonCancellable) {
-                        captureJob.cancelAndJoin()
-                    }
-                    queue.cancel()
                 }
             }
-        } finally {
-            JdcrAudioRecordLog.i("PCM采集循环已结束：共读取 ${source.packetsRead} 个PCM数据包")
+            captureJob.invokeOnCompletion { cause ->
+                JdcrAudioRecordLog.i("PCM数据采集已结束")
+                queue.close(cause)
+            }
+
+            try {
+                for (pending in queue) {
+                    if (outputGate.accepts(pending.outputToken)) {
+                        sinkDispatcher.emit(pending.frame)
+                    }
+                }
+            } finally {
+                source.requestStop()
+                withContext(NonCancellable) {
+                    captureJob.cancelAndJoin()
+                }
+                queue.cancel()
+            }
         }
     }
 
@@ -124,19 +123,16 @@ internal class JdcrRecordingSession(
         val frame: JdcrPcmFrame,
         val outputToken: Long,
     )
-
 }
 
 /** 暂停时递增代次，使队列中尚未消费的数据包立即失效。 */
 internal class JdcrPcmOutputGate {
     private val generation = AtomicLong(0L)
 
-    fun tokenOrNull(): Long? {
-        val current = generation.get()
-        return current.takeIf(::isEnabledGeneration)
-    }
+    fun token(): Long = generation.get()
 
-    fun accepts(token: Long): Boolean = generation.get() == token
+    fun accepts(token: Long): Boolean =
+        isEnabledGeneration(token) && generation.get() == token
 
     fun pause() {
         generation.incrementAndGet()

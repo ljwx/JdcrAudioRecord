@@ -26,13 +26,13 @@ class JdcrVolumeSink(
             return
         }
 
-        var squareSum = 0.0
+        var squareSum = 0L
         for (sample in samples) {
             val value = sample.toInt()
-            squareSum += value.toDouble() * value.toDouble()
+            squareSum += value.toLong() * value
         }
 
-        val rms = sqrt(squareSum / samples.size)
+        val rms = sqrt(squareSum.toDouble() / samples.size)
         val normalized = if (rms < 1e-6) {
             0f
         } else {
