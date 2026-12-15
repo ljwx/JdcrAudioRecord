@@ -1,6 +1,5 @@
 package com.jdcr.jdcraudiorecord.config
 
-import android.media.AudioFormat
 
 /**
  * SDK 当前统一输出 PCM 16-bit，仅允许单声道或双声道。
@@ -27,9 +26,9 @@ data class JdcrPcmFormat(
 
     val channelMask: Int
         get() = if (singleChannel) {
-            AudioFormat.CHANNEL_IN_MONO
+            16 // Android CHANNEL_IN_MONO
         } else {
-            AudioFormat.CHANNEL_IN_STEREO
+            12 // Android CHANNEL_IN_STEREO
         }
 
     companion object {

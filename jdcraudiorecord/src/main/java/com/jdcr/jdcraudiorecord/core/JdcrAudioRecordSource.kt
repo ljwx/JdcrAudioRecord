@@ -1,5 +1,6 @@
 package com.jdcr.jdcraudiorecord.core
 
+import com.jdcr.jdcraudiorecord.PcmTimeline
 import android.media.AudioFormat
 import android.media.AudioRecord
 import android.media.MediaRecorder
@@ -20,13 +21,11 @@ internal class JdcrAudioRecordSource(
     private val recordLock = Any()
 
     private var audioRecord: AudioRecord? = null
-    private var nextSequence = 0L
-    private var nextFramePosition = 0L
-    private val framesPerPacket = config.framesPerPacket
+    private val timeline = PcmTimeline(config.format)
     private val shortsPerPacket = config.shortsPerPacket
 
     val packetsRead: Long
-        get() = nextSequence
+        get() = timeline.packets
 
     fun open(): JdcrRecordingInfo? {
         val audioFormat = AudioFormat.Builder()
@@ -141,17 +140,8 @@ internal class JdcrAudioRecordSource(
             }
         }
 
-        val framePosition = nextFramePosition
-        return JdcrPcmFrame(
-            samples = samples,
-            sequence = nextSequence,
-            framePosition = framePosition,
-            presentationTimeUs = framePosition * 1_000_000L /
-                    config.format.sampleRate,
-        ).also {
-            nextSequence += 1L
-            nextFramePosition += framesPerPacket
-        }
+        return timeline.next(samples)
+
     }
 
     fun requestStop() {

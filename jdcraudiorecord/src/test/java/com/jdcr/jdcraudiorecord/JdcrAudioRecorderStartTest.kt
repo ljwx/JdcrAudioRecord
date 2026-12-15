@@ -1,17 +1,30 @@
 package com.jdcr.jdcraudiorecord
 
+import com.jdcr.jdcraudiorecord.state.JdcrRecordStartOutcome
 import com.jdcr.jdcraudiorecord.state.JdcrRecordStartResult
 import com.jdcr.jdcraudiorecord.state.JdcrRecordingState
 import java.util.Collections
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.Executors
 import java.util.concurrent.TimeUnit
+import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertSame
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class JdcrAudioRecorderStartTest {
+
+    @Test
+    fun startAndAwaitAfterRelease_returnsRejectedWithoutChangingState() = runBlocking {
+        val recorder = JdcrAudioRecorder()
+        recorder.destroy()
+
+        val outcome = recorder.startAndAwait()
+
+        assertSame(JdcrRecordStartOutcome.Rejected, outcome)
+        assertSame(JdcrRecordingState.Destroyed, recorder.state.value)
+    }
 
     @Test
     fun startAfterRelease_returnsFailureWithoutChangingState() {

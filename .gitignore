@@ -48,3 +48,11 @@ google-services.json
 
 # Android Profiling
 *.hprof
+
+# Demo-only model downloaded from the official sherpa-onnx release.
+/app/src/main/assets/sherpa_punctuation/model.int8.onnx
+/app/src/main/assets/sherpa_vad_model/silero_vad.onnx
+/app/src/main/assets/sherpa_offline_asr_model/
+/app/src/main/assets/sherpa_online_asr_model/
+
+.kotlin/

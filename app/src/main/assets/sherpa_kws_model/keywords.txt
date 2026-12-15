@@ -1,0 +1,496 @@
+k āi x īn @开心 :1.7 #0.25
+h āi x īn @开心 :1.7 #0.25
+t āi x īn @开心 :1.7 #0.25
+k āi x ín @开心 :1.7 #0.25
+k āi s īn @开心 :1.7 #0.25
+h āi x ín @开心 :1.7 #0.25
+sh uǎ k ù @耍酷
+d à k ū @耍酷
+x iào k ù @耍酷
+sh uā k ù @耍酷
+sh uo k ù @耍酷
+sh uà k ù @耍酷
+s uǎ k ù @耍酷
+sh uǎ k òu @耍酷
+sh ǎ k ù @耍酷
+y ōu x ián @悠闲 :1.7 #0.25
+y ōu x iǎn @悠闲 :1.7 #0.25
+y ōu x ín @悠闲 :1.7 #0.25
+y ōu q ián @悠闲 :1.7 #0.25
+y óu x ián @悠闲 :1.7 #0.25
+y ōu x iàn @悠闲 :1.7 #0.25
+y ōu s ián @悠闲 :1.7 #0.25
+x ǐ h uān @喜欢
+x ǐ h uan @喜欢
+c ǐ h uān @喜欢
+q ǐ h uān @喜欢
+x í h uān @喜欢
+x ǐ h uàn @喜欢
+x ī h uān @喜欢
+ch ī j īng @吃惊
+ch ī j īn @吃惊
+c ī j īng @吃惊
+c ī j īn @吃惊
+c ì j īng @吃惊
+ch ī q íng @吃惊
+sh ī j īn @吃惊
+sh ī j īng @吃惊
+sh ì j īn @吃惊
+sh ì j īng @吃惊
+ch í j īng @吃惊
+x ī j īng @吃惊
+t iào w ǔ @跳舞 :1.7 #0.25
+t iào n ǔ @跳舞 :1.7 #0.25
+t iáo w ǔ @跳舞 :1.7 #0.25
+t iāo d òu @跳舞 :1.7 #0.25
+d iào w ǔ @跳舞 :1.7 #0.25
+t iào w ú @跳舞 :1.7 #0.25
+t iào w ù @跳舞 :1.7 #0.25
+t iáo w ú @跳舞 :1.7 #0.25
+ch àng g ē @唱歌
+c àng g ē @唱歌
+ch àn g ē @唱歌
+z àng g ē @唱歌
+ch áng g ē @唱歌
+ch àng g ēn @唱歌
+ch à g ē @唱歌
+y áo g ǔn @摇滚
+y ǎo g ǔn @摇滚
+y ào g ǔn @摇滚
+r áo g ǔn @摇滚
+y á o g ǔn @摇滚
+y ào g ǔng @摇滚
+y áng g ǔn @摇滚
+y ǒng g ǎn @勇敢
+y ǒng g ān @勇敢
+y ǒng g ǎng @勇敢
+y óng g ǎn @勇敢
+w ǔ sh ī @舞狮
+w ǔ s ī @舞狮
+w ú sh ī @舞狮
+w ǔ sh ì @舞狮
+w ū sh ī @舞狮
+w ǔ sh í @舞狮
+w ǔ sh īng @舞狮
+j iē w ǔ @街舞
+j ié w ǔ @街舞
+j iē w u @街舞
+j iē k ǔ @街舞
+q iē w ǔ @街舞
+j iē w ú @街舞
+j ié w u @街舞
+j iē w ù @街舞
+p iāo y í @漂移
+p iāo y i @漂移
+p ián y i @漂移
+t iāo y í @漂移
+p iāo y íng @漂移
+p iāo y ì @漂移
+p iāo y í @漂移
+h ài p à @害怕
+h ài p a @害怕
+k ài p à @害怕
+t ài p à @害怕
+h ái p à @害怕
+h ài pà @害怕
+k ái p à @害怕
+sh ēng q ì @生气
+sh ēn q ì @生气
+s ēng q ì @生气
+s ēn q ì @生气
+sh én q ì @生气
+sh ēng q ī @生气
+sh éng q ì @生气
+sh én q ī @生气
+sh āng x īn @伤心
+s āng x īn @伤心
+sh ān x īn @伤心
+s ān x īn @伤心
+sh āng x īng @伤心
+sh ā x īn @伤心
+s āng x īng @伤心
+g uǐ l iǎn @鬼脸
+g uǐ n iǎn @鬼脸
+g uī l iǎn @鬼脸
+g uǐ b iàn @鬼脸
+d uì l iǎn @鬼脸
+g uǐ l ián @鬼脸
+g uī l ián @鬼脸
+g uǐ l iǎng @鬼脸
+n ǐ h ǎo @你好 :0.5 #0.5
+n í h ǎo @你好 :0.5 #0.5
+l ǐ h ǎo @你好 :0.5 #0.5
+m ǐ h ǎo @你好 :0.5 #0.5
+n í h ǎo u @你好 :0.5 #0.5
+l í h ǎo @你好 :0.5 #0.5
+b iàn sh ēn @变身
+b iàn sh ēng @变身
+b iàn s ēn @变身
+b iàn s ēng @变身
+p iàn sh ēn @变身
+d iàn sh ēn @变身
+b iàn sh ēn g @变身
+b iàn s h ēn @变身
+b iàn s h en @变身
+b iǎo y ǎn @表演 :1.7 #0.25
+b iǎo n iǎn @表演 :1.7 #0.25
+p iǎo y ǎn @表演 :1.7 #0.25
+b iǎo n iǎo @表演 :1.7 #0.25
+b iǎo y ǎng @表演 :1.7 #0.25
+b iào y ǎn @表演 :1.7 #0.25
+b iǎo y ān @表演 :1.7 #0.25
+b iǎo y àn @表演 :1.7 #0.25
+b iāo y ǎn @表演 :1.7 #0.25
+b iáo y ǎn @表演 :1.7 #0.25
+d iǎo y ǎn @表演 :1.7 #0.25
+b iào y àn @表演 :1.7 #0.25
+b i ǎo y ǎn @表演 :1.7 #0.25
+d ǎo y ǎn @表演 :1.7 #0.25
+b iàn l ì @表演 :1.7 #0.25
+q ián j ìn @前进 :1.7 #0.25
+q ián j ìng @前进 :1.7 #0.25
+q ián q ìn @前进 :1.7 #0.25
+q ián j ì @前进 :1.7 #0.25
+q iǎn j ìn @前进 :1.7 #0.25
+q iān j ìn @前进 :1.7 #0.25
+q ián j ín @前进 :1.7 #0.25
+q ián j īn @前进 :1.7 #0.25
+q ián j ǐn @前进 :1.7 #0.25
+ch ián j ìn @前进 :1.7 #0.25
+q ián z ìn @前进 :1.7 #0.25
+q ǐng j ìn @前进 :1.7 #0.25
+q ín j ìn @前进 :1.7 #0.25
+t ǐng j ìn @前进 :1.7 #0.25
+h òu t uì @后退 :1.7 #0.25
+h òu d uì @后退 :1.7 #0.25
+k òu t uì @后退 :1.7 #0.25
+h òu t u ì @后退 :1.7 #0.25
+h òu t uī @后退 :1.7 #0.25
+h óu t uì @后退 :1.7 #0.25
+h ǒu t uì @后退 :1.7 #0.25
+h òu t uǐ @后退 :1.7 #0.25
+h òu d uī @后退 :1.7 #0.25
+h òu t èi @后退 :1.7 #0.25
+g uò l ái @过来
+g uò l ai @过来
+k uò l ái @过来
+g uō l ái @过来
+g uò l āi @过来
+g uò l ǎi @过来
+g uò q ù @过去
+g uò q u @过去
+k uò q ù @过去
+g uō q ù @过去
+g uò q uì @过去
+z ǒu k āi @走开
+zh ǒu k āi @走开
+s ǒu k āi @走开
+z óu k āi @走开
+d ǎ q iú @打球
+d á q iú @打球
+t ǎ q iú @打球
+d ǎ q iū @打球
+d ǎ q iou @打球
+t á q iú @打球
+h ā l ōu @哈喽
+h ā l óu @哈喽
+h ā l ou @哈喽
+k ā l ōu @哈喽
+h ā l u @哈喽
+k ā l ou @哈喽
+w ǎn ān @晚安
+w ǎng ān @晚安
+w án ān @晚安
+è g ǎo @恶搞 :1.7 #0.25
+è g āo @恶搞 :1.7 #0.25
+ē g ǎo @恶搞 :1.7 #0.25
+ō g ǎo @恶搞 :1.7 #0.25
+ā g ǎo @恶搞 :1.7 #0.25
+è g ǎo u @恶搞 :1.7 #0.25
+é g ǎo @恶搞 :1.7 #0.25
+è g āo u @恶搞 :1.7 #0.25
+d ǎ l án q iú @打篮球
+d ǎ l án q ióng @打篮球
+d ǎ l áng q iú @打篮球
+d ǎ l áng q ióng @打篮球
+d á l án q iú @打篮球
+d ǎ n án q iú @打篮球
+d ǎ l ǎi q iú @打篮球
+d ǎ l áng q iú @打篮球
+d á l án q iōu @打篮球
+d ǎ l án qi óu @打篮球
+f àng x ué l a @放学啦
+f àng x ué l ā @放学啦
+f àn x ué l a @放学啦
+p àng x ué l a @放学啦
+h uàn j ué l a @放学啦
+f àng x úe l a @放学啦
+f àng x ué lā @放学啦
+f àng x ué la @放学啦
+ch ī sh āo k ǎo @吃烧烤
+c ī s āo k ǎo @吃烧烤
+ch ī s āo k ǎo @吃烧烤
+c ī sh āo k ǎo @吃烧烤
+ch ī sh ǎo k ǎo @吃烧烤
+ch í sh āo k ǎo @吃烧烤
+c ì sh āo k ǎo @吃烧烤
+ch ī zh āo k ǎo @吃烧烤
+ch í sh āo k ǎo @吃烧烤
+ch ī sh áo k ǎo @吃烧烤
+c í sh áo k ǎo @吃烧烤
+t ài l à l e @太辣了
+t ài l à l ē @太辣了
+t ài l a l e @太辣了
+t ài l ā l e @太辣了
+c ǎi t à l e @太辣了
+t ài l à le @太辣了
+t ài l ǎ le @太辣了
+b iān ch éng m iāo @编程喵 :1.7 #0.25
+b iān ch éng m iǎo @编程喵 :1.7 #0.25
+b iān sh én m iào @编程喵 :1.7 #0.25
+x iān ch éng m iāo @编程喵 :1.7 #0.25
+t iān t iān m iāo @编程喵 :1.7 #0.25
+b iān c éng m iāo @编程喵 :1.7 #0.25
+b iān ch én b iāo @编程喵 :1.7 #0.25
+b iān ch én m iāo @编程喵 :1.7 #0.25
+b iān ch én m iǎo @编程喵 :1.7 #0.25
+d iǎn sh én m iào @编程喵 :1.7 #0.25
+b iān ch én m iāo @编程喵 :1.7 #0.25
+b iān ch éng n iǎo @编程喵 :1.7 #0.25
+b iān ch éng m iǎo @编程喵 :1.7 #0.25
+p iān ch éng m iāo @编程喵 :1.7 #0.25
+d iàn ch éng m iāo @编程喵 :1.7 #0.25
+b iān ch éng m iāo @编程喵 :1.7 #0.25
+b iàn ch éng m iāo @编程喵 :1.7 #0.25
+b iān z i m iāo @编程喵 :1.7 #0.25
+b iān z ǐ m iāo @编程喵 :1.7 #0.25
+b iān z ī m iāo @编程喵 :1.7 #0.25
+b iān z ì m iāo @编程喵 :1.7 #0.25
+b iān z i m iáo @编程喵 :1.7 #0.25
+b iān z ǐ m iáo @编程喵 :1.7 #0.25
+b iān z i m iào @编程喵 :1.7 #0.25
+b iān z ǐ m iào @编程喵 :1.7 #0.25
+b iān z ì m iào @编程喵 :1.7 #0.25
+b iān ch éng b iāo @编程喵 :1.7 #0.25
+b iān c én b iāo @编程喵 :1.7 #0.25
+b iān c éng b iāo @编程喵 :1.7 #0.25
+p iān ch én b iāo @编程喵 :1.7 #0.25
+b iān ch én m iáo @编程喵 :1.7 #0.25
+b iān ch éng m iáo @编程喵 :1.7 #0.25
+b iān c én m iáo @编程喵 :1.7 #0.25
+b iān c éng m iáo @编程喵 :1.7 #0.25
+b iān ch én m iào @编程喵 :1.7 #0.25
+b iān ch éng m iào @编程喵 :1.7 #0.25
+b iān c én m iào @编程喵 :1.7 #0.25
+b iān c éng m iào @编程喵 :1.7 #0.25
+p iān ch én m iāo @编程喵 :1.7 #0.25
+p iān c éng m iāo @编程喵 :1.7 #0.25
+d iàn ch én m iāo @编程喵 :1.7 #0.25
+x iān ch én m iāo @编程喵 :1.7 #0.25
+b iǎn ch én m iāo @编程喵 :1.7 #0.25
+b iàn ch én m iāo @编程喵 :1.7 #0.25
+b iān ch éng m āo @编程喵 :1.7 #0.25
+b iān ch én m āo @编程喵 :1.7 #0.25
+b iàn ch éng m āo @编程喵 :1.7 #0.25
+b iàn ch én m āo @编程喵 :1.7 #0.25
+b iān ch éng x iù m iāo @编程喵 :1.7 #0.25
+b iān ch ēng m iāo @编程喵 :1.7 #0.25
+b iān ch éng m ī @编程喵 :1.7 #0.25
+b iān ch én m ī @编程喵 :1.7 #0.25
+p iān ch éng m iào @编程喵 :1.7 #0.25
+b iàn ch éng m iào @编程喵 :1.7 #0.25
+m íng ch én b iāo @编程喵 :1.7 #0.25
+b iān ch én m íng @编程喵 :1.7 #0.25
+t ián ch én b iāo @编程喵 :1.7 #0.25
+g ǎn ch éng m iào @编程喵 :1.7 #0.25
+b iān ch én n iū @编程喵 :1.7 #0.25
+b iàn ch éng m a @编程喵 :1.7 #0.25
+b iān ch éng @编程喵 :1.7 #0.25
+ch éng m iāo @编程喵 :1.7 #0.25
+l iáo t iān @聊天 :1.7 #0.25
+l iāo t iān @聊天 :1.7 #0.25
+l iǎo t iān @聊天 :1.7 #0.25
+n iáo t iān @聊天 :1.7 #0.25
+l iáo d iān @聊天 :1.7 #0.25
+l iāo d iān @聊天 :1.7 #0.25
+l iáo t ián @聊天 :1.7 #0.25
+l iāo t ián @聊天 :1.7 #0.25
+n iáo d iān @聊天 :1.7 #0.25
+l íng h ǔ @灵虎
+l ín h ǔ @灵虎
+n ín h ǔ @灵虎
+n íng h ǔ @灵虎
+m íng h ǔ @灵虎
+l íng h u @灵虎
+l íng h ù @灵虎
+n íng h u @灵虎
+l íng m iāo @灵喵
+l ín m iāo @灵喵
+n ín m iāo @灵喵
+n íng m iāo @灵喵
+l íng n iǎo @灵喵
+m íng m iāo @灵喵
+l íng m iao @灵喵
+l ín g m iāo @灵喵
+l íng m iào @灵喵
+b iàn l iǎn @变脸 :1.7 #0.25
+b iàn n iǎn @变脸 :1.7 #0.25
+b iàn l ǐ @变脸 :1.7 #0.25
+h uàn l iǎn @换脸 :1.7 #0.25
+h uàn n iǎn @换脸 :1.7 #0.25
+h uàn n ǐ @换脸 :1.7 #0.25
+h uàn l ǐ @换脸 :1.7 #0.25
+w àn l ǐ @换脸 :1.7 #0.25
+h uàn l ǐng @换脸 :1.7 #0.25
+p iàn l iǎn @变脸 :1.7 #0.25
+p iàn n iǎn @变脸 :1.7 #0.25
+d iàn l iǎn @变脸 :1.7 #0.25
+d iàn l ǎn @变脸 :1.7 #0.25
+b iàn l iàn @变脸 :1.7 #0.25
+b iàn n iàn @变脸 :1.7 #0.25
+h uàn l iàn @换脸 :1.7 #0.25
+h uàn n iàn @换脸 :1.7 #0.25
+b iàn l iān @变脸 :1.7 #0.25
+b iàn l ǐn @变脸 :1.7 #0.25
+b iān l iǎn @变脸 :1.7 #0.25
+b iàn l iàng @变脸 :1.7 #0.25
+p iàn l iàn @变脸 :1.7 #0.25
+p iàn l ǐ @变脸 :1.7 #0.25
+b iàn l ián @变脸 :1.7 #0.25
+b iàn l ín @变脸 :1.7 #0.25
+h uàn l ián @换脸 :1.7 #0.25
+h uàn l iān @换脸 :1.7 #0.25
+z uǒ zh uǎn @左转
+z uǒ z uǎn @左转
+zh ǔ z uǎn @左转
+zh ǔ zh uǎn @左转
+z uó zh uǎn @左转
+z uǒ zh uàn @左转
+z uǒ j uǎn @左转
+z uǒ z huǎn @左转
+z uǒ z huàn @左转
+z uò z hè @左转
+y òu zh uǎn @右转
+y òu j uǎn @右转
+y òu z uǎn @右转
+y òu zh uàn @右转
+y òu z huǎn @右转
+y òu j uǎn @右转
+y òu z huàn @右转
+x iàng h òu @向后
+x iàng k òu @向后
+x iāng h òu @向后
+x iàng z uǒ @向左
+x iàng zh uǒ @向左
+x iàn z uǒ @向左
+x iàn zh ǔ @向左
+x iàng zh ǔ @向左
+x iāng z uǒ @向左
+x iàng y òu @向右
+x iāng y òu @向右
+sh àng r òu @向右
+sh àng y òu @向右
+x iàng l òu @向右
+x iàng y òu @向右
+x iāng y òu @向右
+x iàng r òu @向右
+w ǎng q ián @往前
+w ǎng q iáng @往前
+w áng q ián @往前
+w ǎng q i án @往前
+w ǎng h òu @往后
+w ǎng k òu @往后
+w áng h òu @往后
+w ǎng h òu @往后
+w ǎng z uǒ @往左
+w ǎng zh uǒ @往左
+w ǎng zh ǔ @往左
+w ǎng z uò @往左
+w áng zh ǔ @往左
+w áng z uò @往左
+w áng z uǒ @往左
+w áng z uǒ @往左
+w áng z uò @往左
+w ǎng y òu @往右
+w ǎng l òu @往右
+w áng y òu @往右
+w ǎng y òu @往右
+x iào y ī g è @笑一个
+x iào y í g è @笑一个
+x iào y i g e @笑一个
+x iào y í g e @笑一个
+x iào y ī g ē @笑一个
+x iào m ī m ī @笑一个
+x iào y ī g e @笑一个
+x iào y í g ē @笑一个
+x iào y ī g ē @笑一个
+d ǎ g è zh āo h u @打个招呼
+d ǎ g e zh āo h ū @打个招呼
+d ǎ g è zh āo h ū @打个招呼
+b ǎi g è zh āo h ū @打个招呼
+d á g e zh āo h u @打个招呼
+d à g è zh āo h u @打个招呼
+d ǎ g e zh āo q ū @打个招呼
+d ǎ g e zh āo h u @打个招呼
+d ǎ g e zh āo hu @打个招呼
+d à g e zh āo h u @打个招呼
+z ǎo sh àng h ǎo @早上好
+z ǎo sh ang h ǎo @早上好
+z ǎo s àng h ǎo @早上好
+z ǎo sh ān h ǎo @早上好
+z ǎo sh àng h ǎo @早上好
+z ǎo s h àng h ǎo @早上好
+w ǎn sh àng h ǎo @晚上好
+w ǎn sh ang h ǎo @晚上好
+w ǎng sh àng h ǎo @晚上好
+w ǎn s àng h ǎo @晚上好
+w ǎn sh àng h ǎo @晚上好
+w áng sh àng h ǎo @晚上好
+zh uàn y ī q uān @转一圈
+zh uàn y ì q uān @转一圈
+zh uàng y ī q uān @转一圈
+zh uàng y ì q uān @转一圈
+z uàn y ī q uān @转一圈
+zh uàn y ī q iān @转一圈
+ch uān y ī q uān @转一圈
+zh uàn y ī q ūan @转一圈
+zh uàn y ì q ūan @转一圈
+z uàn y ī q uān @转一圈
+m ài g è m éng @卖个萌
+m ài g e m éng @卖个萌
+m ài m éng @卖个萌
+m ài g è m én @卖个萌
+m ǎi g è m éng @卖个萌
+m ài g e m én @卖个萌
+m ài g e m én g @卖个萌
+m ài g e m ěng @卖个萌
+m ǎi g e m éng @卖个萌
+s ā g è j iāo @撒个娇
+sh ā g è j iāo @撒个娇
+s ā g e j iāo @撒个娇
+s ǎ g è j iāo @撒个娇
+s ǎ g e j iāo @撒个娇
+sh a g e j iāo @撒个娇
+s ā g e j iāo @撒个娇
+s ǎ g e j iāo @撒个娇
+ch uān j ù b iàn l iǎn @川剧变脸 :1.7 #0.25
+c uān j ù b iàn l iǎn @川剧变脸 :1.7 #0.25
+ch uān j ì b iàn l iǎn @川剧变脸 :1.7 #0.25
+ch uān q ù b iàn l ǐ @川剧变脸 :1.7 #0.25
+ch uān q ù b iàn l iǎng @川剧变脸 :1.7 #0.25
+ch uān zh ì b iàn l iǎn @川剧变脸 :1.7 #0.25
+c uān j i b iàn n iǎn @川剧变脸 :1.7 #0.25
+ch uān j ù p iàn l iǎn @川剧变脸 :1.7 #0.25
+ch uān c ì b iàn l iǎn @川剧变脸 :1.7 #0.25
+ch uán j ì b iàn l iǎn @川剧变脸 :1.7 #0.25
+ch uān j ù b iàn l iàn @川剧变脸 :1.7 #0.25
+c uān j ù b iàn l iǎn @川剧变脸 :1.7 #0.25
+ch uān j ù p iàn l iàn @川剧变脸 :1.7 #0.25
+x īn n ián k uài l è @新年快乐
+x īn l ián k uài l è @新年快乐
+x īng n ián k uài l è @新年快乐
+q īng n ián k uài l è @新年快乐
+x īn l ián k uai l e @新年快乐
+x īn nián k uài l e @新年快乐
+x īng nián k uài l e @新年快乐
+x īn n ián k uài lè @新年快乐

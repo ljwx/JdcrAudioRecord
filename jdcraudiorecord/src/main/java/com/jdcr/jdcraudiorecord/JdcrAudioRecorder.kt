@@ -5,10 +5,12 @@ import androidx.annotation.RequiresPermission
 import com.jdcr.jdcraudiorecord.config.JdcrAudioRecordConfig
 import com.jdcr.jdcraudiorecord.core.JdcrRecordingSession
 import com.jdcr.jdcraudiorecord.sink.JdcrAudioSink
+import com.jdcr.jdcraudiorecord.state.JdcrRecordStartOutcome
 import com.jdcr.jdcraudiorecord.state.JdcrRecordStartResult
 import com.jdcr.jdcraudiorecord.state.JdcrRecordingState
 import com.jdcr.jdcraudiorecord.util.JdcrAudioRecordLog
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineName
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -26,8 +28,8 @@ import kotlinx.coroutines.launch
  * 可重复使用的录音器。一次录音结束后可以再次调用 [start]，每次都会创建独立的录音会话。
  * 调用 [destroy] 后录音器才会永久不可用。
  *
- * [start] 返回 [JdcrRecordStartResult.Accept] 仅表示任务已受理，真正启动结果通过 [state]
- * 中的 [JdcrRecordingState.Recording] 或 [JdcrRecordingState.Failed] 通知。
+ * [start] 用于非阻塞提交启动请求；需要判断本次启动是否成功时使用 [startAndAwait]。
+ * [state] 用于持续观察录音生命周期及启动后的运行期故障。
  * 当 Sink 持续消费过慢并占满采集队列时，会终止本次录音并进入 Failed，避免静默丢失 PCM。
  */
 class JdcrAudioRecorder @JvmOverloads constructor(
@@ -52,18 +54,40 @@ class JdcrAudioRecorder @JvmOverloads constructor(
     private var activeSession: JdcrRecordingSession? = null
     private var recordingJob: Job? = null
 
+    /** 非阻塞提交启动请求，返回值仅表示请求是否被录音器受理。 */
     @RequiresPermission(Manifest.permission.RECORD_AUDIO)
-    fun start(): JdcrRecordStartResult = synchronized(lock) {
+    fun start(): JdcrRecordStartResult = when (requestStart()) {
+        is StartRequest.Accepted -> JdcrRecordStartResult.Accept
+        StartRequest.Already -> JdcrRecordStartResult.Already
+        StartRequest.Rejected -> JdcrRecordStartResult.Rejected
+    }
+
+    /**
+     * 提交启动请求并等待启动阶段结束，不会阻塞调用线程。
+     *
+     * [JdcrRecordStartOutcome.Started] 表示 AudioRecord 和所有 Sink 均已完成启动；后续运行期
+     * 故障仍通过 [state] 通知。调用方协程取消只会结束等待，不会停止已经提交的录音任务；
+     * 需要终止录音时应显式调用 [stop] 或 [destroy]。
+     */
+    @RequiresPermission(Manifest.permission.RECORD_AUDIO)
+    suspend fun startAndAwait(): JdcrRecordStartOutcome = when (val request = requestStart()) {
+        is StartRequest.Accepted -> request.outcome.await()
+        StartRequest.Already -> JdcrRecordStartOutcome.Already
+        StartRequest.Rejected -> JdcrRecordStartOutcome.Rejected
+    }
+
+    private fun requestStart(): StartRequest = synchronized(lock) {
         JdcrAudioRecordLog.i("触发开始录音,起点")
         when {
-            destroyed -> JdcrRecordStartResult.Rejected
-            recordingJob != null -> JdcrRecordStartResult.Already
+            destroyed -> StartRequest.Rejected
+            recordingJob != null -> StartRequest.Already
 
             else -> {
+                val startOutcome = CompletableDeferred<JdcrRecordStartOutcome>()
                 val session = JdcrRecordingSession(config, sinks)
                 activeSession = session
                 mutableState.value = JdcrRecordingState.Starting
-                val job = coroutine.launch { startRecordingTask(session) }
+                val job = coroutine.launch { startRecordingTask(session, startOutcome) }
                 recordingJob = job
                 job.invokeOnCompletion {
                     synchronized(lock) {
@@ -76,8 +100,9 @@ class JdcrAudioRecorder @JvmOverloads constructor(
                             }
                         }
                     }
+                    startOutcome.complete(JdcrRecordStartOutcome.Aborted)
                 }
-                JdcrRecordStartResult.Accept
+                StartRequest.Accepted(startOutcome)
             }
         }
     }
@@ -177,14 +202,23 @@ class JdcrAudioRecorder @JvmOverloads constructor(
         job?.join()
     }
 
-    private suspend fun startRecordingTask(session: JdcrRecordingSession) {
+    private suspend fun startRecordingTask(
+        session: JdcrRecordingSession,
+        startOutcome: CompletableDeferred<JdcrRecordStartOutcome>,
+    ) {
         val terminalState = try {
             session.run { info ->
-                synchronized(lock) {
+                val started = synchronized(lock) {
                     if (mutableState.value === JdcrRecordingState.Starting) {
                         JdcrAudioRecordLog.i("录音已启动")
                         mutableState.value = JdcrRecordingState.Recording(info)
+                        true
+                    } else {
+                        false
                     }
+                }
+                if (started) {
+                    startOutcome.complete(JdcrRecordStartOutcome.Started(info))
                 }
             }
             JdcrRecordingState.Stopped
@@ -215,5 +249,23 @@ class JdcrAudioRecorder @JvmOverloads constructor(
                 }
             }
         }
+
+        val unresolvedStartOutcome = when (terminalState) {
+            is JdcrRecordingState.Failed ->
+                JdcrRecordStartOutcome.Failed(terminalState.cause)
+
+            else -> JdcrRecordStartOutcome.Aborted
+        }
+        startOutcome.complete(unresolvedStartOutcome)
+    }
+
+    private sealed interface StartRequest {
+        data class Accepted(
+            val outcome: CompletableDeferred<JdcrRecordStartOutcome>,
+        ) : StartRequest
+
+        object Already : StartRequest
+
+        object Rejected : StartRequest
     }
 }
