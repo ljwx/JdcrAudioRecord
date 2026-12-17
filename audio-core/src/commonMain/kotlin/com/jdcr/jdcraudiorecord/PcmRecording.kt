@@ -2,6 +2,7 @@ package com.jdcr.jdcraudiorecord
 
 import com.jdcr.jdcraudiorecord.core.AudioOutputs
 import com.jdcr.jdcraudiorecord.data.*
+import com.jdcr.jdcraudiorecord.exception.JdcrAudioRecordException.SinkFailed
 import com.jdcr.jdcraudiorecord.sink.JdcrAudioSink
 import com.jdcr.jdcraudiorecord.state.JdcrRecordingState as State
 import kotlinx.coroutines.*
@@ -47,8 +48,33 @@ class PcmRecording(private val source: PcmSource, sinks: List<JdcrAudioSink>) {
         }
     }
 
+    /** 兼容原调用方，录音或收尾失败时抛出终态中的异常。 */
     suspend fun run() {
+        startOnce()
+        record()
+    }
+
+    /** 清理完成后返回录音结果。重复启动仍是接入错误，外部取消继续传播。 */
+    suspend fun runResult(): Result<Unit> {
+        startOnce()
+        return try {
+            record()
+            Result.success(Unit)
+        } catch (cancel: CancellationException) {
+            throw cancel
+        } catch (error: Exception) {
+            // 关闭失败可能只是另一异常的附加信息，不能仅检查直接原因。
+            output.fatalCloseError?.let { throw it }
+            if (error is SinkFailed) (error.cause as? Error)?.let { throw it }
+            Result.failure(error)
+        }
+    }
+
+    private fun startOnce() {
         check(status.compareAndSet(State.Idle, State.Starting)) { "录音会话只能启动一次" }
+    }
+
+    private suspend fun record() {
         try {
             coroutineScope {
                 val device = async { source.capture(input) }

@@ -16,9 +16,13 @@ class AudioOutputs(
 ) : JdcrAudioSink {
     private val sinks = sinks.toList()
     private val sinksAttached = mutableListOf<JdcrAudioSink>()
+    // 保留原有的异常聚合顺序，另记首个致命错误，供 runResult 在设备释放后传播。
+    internal var fatalCloseError: Error? = null
+        private set
 
     override suspend fun onOpen(info: JdcrRecordingInfo) {
         check(sinksAttached.isEmpty()) { "上一次输出尚未关闭" }
+        fatalCloseError = null
         if (sinks.isEmpty()) {
             log("当前录音没有配置Sink，PCM数据不对外输出", null)
             return
@@ -70,6 +74,7 @@ class AudioOutputs(
             try {
                 sink.onClose(cause)
             } catch (error: Throwable) {
+                if (error is Error && fatalCloseError == null) fatalCloseError = error
                 val message = "Sink清理失败"
                 log("$message：$name", error)
                 val wrapped = JdcrAudioRecordException.SinkFailed(message, name, error)

@@ -54,7 +54,8 @@ internal fun checks(): List<DemoCase> {
                     emit(shortArrayOf(3))
                 }.recordTo(info, output)
             }, listOf(sink("a"), sink("b")))
-            session.run()
+            val result = session.runResult()
+            check(result.isSuccess) { "录音失败，${result.exceptionOrNull()?.message}" }
             session.stopAndAwait()
             check(log == listOf("+a", "+b", "a0", "b0", "a2", "b2", "-b", "-a"))
             log.joinToString()
