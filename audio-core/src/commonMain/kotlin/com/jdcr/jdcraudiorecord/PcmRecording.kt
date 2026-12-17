@@ -22,6 +22,9 @@ class PcmRecording(private val source: PcmSource, sinks: List<JdcrAudioSink>) {
     private val stopSignal = CompletableDeferred<Unit>()
 
     private val input = object : JdcrAudioSink {
+        var closeFailure: Throwable? = null
+            private set
+
         override suspend fun onOpen(info: JdcrRecordingInfo) {
             output.onOpen(info)
             status.compareAndSet(State.Starting, State.Recording(info))
@@ -33,7 +36,14 @@ class PcmRecording(private val source: PcmSource, sinks: List<JdcrAudioSink>) {
 
         override suspend fun onClose(cause: Throwable?) {
             status.value = State.Stopping
-            output.onClose(if (cause is CancellationException && stopSignal.isCompleted) null else cause)
+            val reason = if (cause is CancellationException && stopSignal.isCompleted) null else cause
+            try {
+                output.onClose(reason)
+            } catch (error: Throwable) {
+                // 主动停止时采集端可能把收尾错误附在取消异常上，等设备释放后再交给 run。
+                closeFailure = error
+                throw error
+            }
         }
     }
 
@@ -47,6 +57,7 @@ class PcmRecording(private val source: PcmSource, sinks: List<JdcrAudioSink>) {
                     stopSignal.onAwait { device.cancelAndJoin() }
                 }
             }
+            input.closeFailure?.let { throw it }
             status.value = State.Stopped
         } catch (cancel: CancellationException) {
             status.value = State.Stopped

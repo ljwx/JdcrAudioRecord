@@ -2,6 +2,7 @@ package com.jdcr.jdcraudiorecord
 
 import com.jdcr.jdcraudiorecord.config.JdcrPcmFormat
 import com.jdcr.jdcraudiorecord.data.*
+import com.jdcr.jdcraudiorecord.exception.JdcrAudioRecordException
 import com.jdcr.jdcraudiorecord.sink.stream.JdcrPcmCallbackSink
 import com.jdcr.jdcraudiorecord.state.JdcrRecordingState as State
 import kotlinx.coroutines.*
@@ -47,6 +48,28 @@ class RecordingTest {
         assertTrue(closed)
         task.join()
         assertEquals(State.Stopped, recording.state.value)
+    }
+
+    @Test fun stopReportsOutputFailureAfterReleasingDevice() = runTest {
+        val events = mutableListOf<String>()
+        val failure = IllegalStateException("file finalization failed")
+        val recording = PcmRecording(PcmSource { sink ->
+            try {
+                flow<ShortArray> { awaitCancellation() }.recordTo(info, sink)
+            } finally {
+                events += "released"
+            }
+        }, listOf(
+            JdcrPcmCallbackSink(onCloseCallback = { events += "closed" }) {},
+            JdcrPcmCallbackSink(onCloseCallback = { throw failure }) {},
+        ))
+        val task = async { assertFailsWith<JdcrAudioRecordException.SinkFailed> { recording.run() } }
+        recording.state.first { it is State.Recording }
+        recording.stopAndAwait()
+        assertEquals(listOf("closed", "released"), events)
+        val reported = assertIs<State.Failed>(recording.state.value).cause
+        assertSame(failure, reported.cause)
+        assertSame(reported, task.await())
     }
 
     @Test fun cancellationClosesBeforeReturning() = runTest {
