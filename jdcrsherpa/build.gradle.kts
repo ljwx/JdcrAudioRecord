@@ -26,6 +26,8 @@ dependencies {
     androidTestImplementation(libs.androidx.espresso.core)
     androidTestImplementation(libs.androidx.junit)
 
+    api(project(":audio-core"))
+    // 旧宿主通过 jdcrsherpa 直接使用录音器。只传入 PCM 的宿主可排除此依赖。
     api(project(":jdcraudiorecord"))
     implementation(files("libs/sherpa-onnx-java-1.13.2.jar"))
 }

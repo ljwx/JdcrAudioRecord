@@ -37,6 +37,19 @@ class RecordingTest {
         assertFailsWith<IllegalStateException> { recording.run() }
     }
 
+    @Test fun simultaneousStopsShareOneFinalization() = runTest {
+        var closes = 0
+        val recording = PcmRecording(PcmSource {
+            flow<ShortArray> { awaitCancellation() }.recordTo(info, it)
+        }, listOf(JdcrPcmCallbackSink(onCloseCallback = { closes++ }) {}))
+        val result = async { recording.runResult() }
+        recording.state.first { it is State.Recording }
+        List(2) { async { recording.stopAndAwait() } }.awaitAll()
+        assertEquals(1, closes)
+        assertTrue(result.await().isSuccess)
+        assertEquals(State.Stopped, recording.state.value)
+    }
+
     @Test fun stopWaitsForClose() = runTest {
         var closed = false
         val recording = PcmRecording(PcmSource {
