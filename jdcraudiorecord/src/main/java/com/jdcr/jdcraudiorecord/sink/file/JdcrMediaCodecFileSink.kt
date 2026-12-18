@@ -102,7 +102,6 @@ internal class JdcrMediaCodecFileSink(
             return
         }
 
-        JdcrAudioRecordLog.i("开始关闭 $codecName/$containerName File Sink")
 
         val currentMuxer = muxer
         var failure: Throwable? = null
@@ -140,7 +139,7 @@ internal class JdcrMediaCodecFileSink(
         JdcrAudioRecordLog.i(
             if (hasOutputSamples) {
                 "$codecName/$containerName File Sink 已关闭：" +
-                    "file=${outputFile.absolutePath}，size=${outputFile.length()}B"
+                    "size=${outputFile.length()}B"
             } else {
                 "$codecName/$containerName File Sink 已关闭：未生成有效音频文件"
             },
@@ -157,8 +156,7 @@ internal class JdcrMediaCodecFileSink(
     private fun deleteInvalidOutputFile() {
         if (outputFile.exists() && !outputFile.delete()) {
             JdcrAudioRecordLog.w(
-                "无效的 $containerName 输出文件删除失败：" +
-                    "file=${outputFile.absolutePath}",
+                "无效的 $containerName 输出文件删除失败",
             )
         }
     }

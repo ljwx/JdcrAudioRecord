@@ -103,7 +103,6 @@ internal class JdcrAudioRecordSource(
         var offset = 0
 
         while (offset < samples.size) {
-
             val readResult = record.read(
                 samples,
                 offset,
@@ -160,7 +159,6 @@ internal class JdcrAudioRecordSource(
             runCatching { record.release() }.onFailure {
                 JdcrAudioRecordLog.w("释放 AudioRecord 失败", it)
             }
-            JdcrAudioRecordLog.i("录音资源已释放")
         }
     }
 
@@ -251,7 +249,6 @@ internal class JdcrAudioRecordSource(
     private fun AudioRecord.stopQuietly() {
         runCatching {
             if (recordingState == AudioRecord.RECORDSTATE_RECORDING) {
-                JdcrAudioRecordLog.i("执行系统AudioRecord.stop")
                 stop()
             }
         }.onFailure {

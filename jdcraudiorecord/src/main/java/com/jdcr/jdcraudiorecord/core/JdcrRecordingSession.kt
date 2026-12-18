@@ -29,7 +29,6 @@ internal class JdcrRecordingSession(
 
     suspend fun run(onStarted: (JdcrRecordingInfo) -> Unit) {
         var terminalCause: Throwable? = null
-        JdcrAudioRecordLog.i("开始内部录音流程")
 
         try {
             withContext(Dispatchers.IO) {

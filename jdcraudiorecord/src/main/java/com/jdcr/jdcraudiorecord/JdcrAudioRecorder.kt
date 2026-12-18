@@ -77,7 +77,6 @@ class JdcrAudioRecorder @JvmOverloads constructor(
     }
 
     private fun requestStart(): StartRequest = synchronized(lock) {
-        JdcrAudioRecordLog.i("触发开始录音,起点")
         when {
             destroyed -> StartRequest.Rejected
             recordingJob != null -> StartRequest.Already
@@ -152,7 +151,6 @@ class JdcrAudioRecorder @JvmOverloads constructor(
     }
 
     private fun requestStop(): Job? {
-        JdcrAudioRecordLog.i("触发停止录音")
         val (session, job) = synchronized(lock) {
             val currentJob = recordingJob ?: return@synchronized null to null
             val sessionToStop = when (mutableState.value) {
@@ -176,7 +174,6 @@ class JdcrAudioRecorder @JvmOverloads constructor(
      * [destroyAndAwait]。
      */
     fun destroy() {
-        JdcrAudioRecordLog.i("触发销毁录音资源")
         val session = synchronized(lock) {
             if (destroyed) {
                 JdcrAudioRecordLog.i("已经销毁,不处理")
